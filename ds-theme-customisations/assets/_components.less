@@ -1,0 +1,83 @@
+// out: false
+// Components - Uses CSS variables for runtime flexibility
+
+.button {
+  background: var(--color-accent);
+  color: var(--color-secondary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  font-weight: 700;
+  transition: var(--transition);
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: var(--spacing-md);
+  transition: var(--transition);
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.site-footer {
+  background: var(--color-background);
+}
+
+.site-header {
+  border-bottom: none;
+}
+
+.site-header.scrolled {
+  background: var(--color-background);
+}
+
+.site-description {
+  display: none;
+}
+
+.totransparent {
+  // Fade starts at 50%, fully transparent at bottom
+  background: linear-gradient(to bottom, var(--color-background) 0%, var(--color-background) 50%, transparent 100%);
+}
+
+header#masthead {
+  .totransparent;
+  padding-top: 1em;
+  padding-bottom: 1em;
+}
+
+.main-navigation a {
+  font-weight: 400;
+  text-transform: uppercase;
+  
+  &:hover,
+  .current-menu-item > a {
+    border-bottom-color: transparent;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.6em;
+  }
+}
+
+.home .site-footer {
+  background: transparent;
+}
+
+// Footer to bottom
+#page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.site-main {
+  flex: 1;
+  padding-top: 0;
+}

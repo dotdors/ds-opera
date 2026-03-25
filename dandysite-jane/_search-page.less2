@@ -1,0 +1,224 @@
+// out: false
+// Search Page Styling - Base Theme
+// Add to style.less: @import '_search-page.less';
+
+.search-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-hero {
+  width: 100%;
+  padding: 4rem 0;
+  
+  .container {
+    max-width: 800px;
+  }
+}
+
+.search-content {
+  text-align: center;
+}
+
+.search-title {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--color-primary, #fff);
+  margin: 0 0 1rem;
+  letter-spacing: 0.02em;
+}
+
+.search-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-light, #999);
+  margin-bottom: 3rem;
+}
+
+/* Search Form */
+.search-form-wrapper {
+  margin-bottom: 4rem;
+}
+
+.search-form-enhanced {
+  width: 100%;
+}
+
+.search-input-group {
+  display: flex;
+  align-items: center;
+  background: var(--color-surface, #1a1a1a);
+  border: 2px solid var(--color-border, #333);
+  border-radius: 50px;
+  padding: 0.5rem 0.75rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  
+  &:focus-within {
+    border-color: var(--color-accent, #e3554f);
+    box-shadow: 0 4px 30px rgba(227, 85, 79, 0.2);
+  }
+}
+
+.search-icon {
+  font-size: 1.5rem;
+  padding: 0 0.75rem;
+  opacity: 0.6;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 1rem 1rem;
+  font-size: 1.125rem;
+  color: var(--color-text, #fff);
+  outline: none;
+  
+  &::placeholder {
+    color: var(--color-text-light, #999);
+    opacity: 0.6;
+  }
+  
+  &::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+  }
+}
+
+.search-button {
+  background: var(--color-accent, #e3554f);
+  color: var(--color-secondary, #000);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  
+  &:hover {
+    background: var(--color-primary, #fff);
+    color: var(--color-background, #000);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(227, 85, 79, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Suggestions Section */
+.search-suggestions {
+  margin-top: 3rem;
+}
+
+.search-section {
+  margin-bottom: 2.5rem;
+  
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text, #fff);
+    margin-bottom: 1rem;
+    text-align: left;
+  }
+}
+
+/* Category Tags */
+.search-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: flex-start;
+}
+
+.search-tag {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  background: var(--color-surface, #1a1a1a);
+  color: var(--color-text, #fff);
+  border: 1px solid var(--color-border, #333);
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    background: var(--color-accent, #e3554f);
+    color: var(--color-secondary, #000);
+    border-color: var(--color-accent, #e3554f);
+    transform: translateY(-2px);
+  }
+}
+
+/* Quick Links */
+.search-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.search-quick-link {
+  color: var(--color-accent, #e3554f);
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  padding: 0.25rem 0;
+  
+  &:hover {
+    color: var(--color-primary, #fff);
+    text-decoration: underline;
+    padding-left: 0.5rem;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .search-hero {
+    padding: 2rem 0;
+  }
+  
+  .search-title {
+    font-size: 2rem;
+  }
+  
+  .search-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  .search-input-group {
+    flex-direction: column;
+    border-radius: 16px;
+    padding: 0.5rem;
+  }
+  
+  .search-icon {
+    display: none;
+  }
+  
+  .search-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+  }
+  
+  .search-button {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.875rem 1.5rem;
+  }
+  
+  .search-tags {
+    justify-content: center;
+  }
+  
+  .search-quick-links {
+    align-items: center;
+  }
+}

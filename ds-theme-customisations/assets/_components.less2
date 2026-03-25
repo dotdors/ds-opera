@@ -1,0 +1,77 @@
+// out: false
+
+.button {
+  background: @color-accent;
+  color: @color-secondary;
+  padding: @spacing-sm @spacing-md;
+  border-radius: @border-radius;
+  font-weight: 700;
+  transition: @transition;
+
+  &:hover {
+    opacity: 0.85;
+  }
+}
+
+.card {
+  background: @color-surface;
+  border-radius: @border-radius;
+  box-shadow: @box-shadow;
+  padding: @spacing-md;
+  transition: @transition;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.site-footer {
+  background: @color-background;
+}
+.site-header {
+  border-bottom: none;
+}
+.site-header.scrolled {
+  background: @color-background;
+}
+.site-description {
+  display: none;
+}
+
+.totransparent {
+  // Fade starts at 50%, fully transparent at bottom
+background: linear-gradient(to bottom, var(--color-background) 0%, var(--color-background) 50%, transparent 100%);
+}
+
+
+header#masthead {
+    .totransparent;
+    padding-top: 1em;
+    padding-bottom: 1em;
+}
+.main-navigation a {
+  font-weight: 400;
+  text-transform: uppercase;
+  &:hover,
+  .current-menu-item > a {
+    border-bottom-color: transparent;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.6em;
+  }
+}
+
+.home .site-footer {
+  background: transparent;
+}
+
+//footer to bottom
+#page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* full screen */
+}
+.site-main {
+  flex: 1; /* take up remaining space */
+  padding-top: 0;
+}

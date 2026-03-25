@@ -1,0 +1,106 @@
+// out: false
+// Typography Styles - DS Theme Customizations
+// Matches client's main website styling
+
+// Base body text
+body {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+  background-color: var(--color-background);
+  font-weight: 400; // Regular weight, NOT thin
+  line-height: var(--line-height-base);
+}
+
+// Headings
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  color: var(--color-primary);
+  margin: 0 0 1rem 0;
+}
+
+h1 {
+  font-size: var(--font-size-4xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+}
+
+h2 {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 10px;
+}
+
+h3 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 7px;
+}
+
+h4 {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+h5 {
+  font-size: var(--font-size-large);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+}
+
+h6 {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+// Links
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: var(--transition);
+  
+  &:hover {
+    opacity: 0.8;
+    text-decoration: underline;
+  }
+}
+
+// Buttons
+.button,
+button,
+input[type="submit"],
+input[type="button"],
+.btn,
+.ovp-btn {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+// Navigation
+.main-navigation,
+.site-navigation,
+nav {
+  a {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+}
+
+// Menu items
+.menu,
+.nav-menu {
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

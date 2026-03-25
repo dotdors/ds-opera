@@ -1,0 +1,89 @@
+// out: false
+// Responsive Design - Media Queries
+
+@media (max-width: 768px) {
+  .ovp-container {
+    padding: 0 1rem;
+  }
+  
+  .ovp-video-player iframe {
+    height: 300px;
+  }
+  
+  .ovp-video-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ovp-related-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ovp-access-actions,
+  .ovp-access-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .ovp-btn {
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .ovp-modal-content {
+    width: 95%;
+    margin: 10% auto;
+  }
+  
+  .ovp-hero-restricted .ovp-lock-icon {
+    font-size: 2rem;
+  }
+  
+  .ovp-sidebar-sponsor,
+  .ovp-production-sponsor {
+    padding: 1rem;
+  }
+  
+  // Archive responsive
+  .ovp-archive-header {
+    padding: 2rem 0 1.5rem;
+  }
+  
+  .ovp-archive-title {
+    font-size: 2rem;
+  }
+  
+  .ovp-posts-section {
+    padding: 2rem 0;
+  }
+  
+  .ovp-pagination {
+    padding: 1.5rem 0 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ovp-video-info {
+    padding: 0.75rem;
+  }
+  
+  .ovp-restricted-content {
+    padding: 1.5rem;
+  }
+  
+  .ovp-access-message h2,
+  .ovp-access-message h3 {
+    font-size: 1.25rem;
+  }
+  
+  .ovp-related-section h3 {
+    font-size: 1.5rem;
+  }
+  
+  .ovp-sponsor-logo {
+    max-width: 120px !important;
+  }
+  
+  .ovp-archive-title {
+    font-size: 1.5rem;
+  }
+}

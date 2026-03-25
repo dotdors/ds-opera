@@ -1,0 +1,190 @@
+// out: false
+// Archive/Index Card Grid Styles
+
+.ovp-archive-page {
+  background: var(--ovp-color-background);
+  color: var(--ovp-color-text);
+  min-height: 100vh;
+}
+
+/* Archive Header */
+.ovp-archive-header {
+  //padding: 3rem 0 2rem;
+  border-bottom: 1px solid var(--ovp-color-border-light);
+  background: var(--ovp-color-background);
+  
+  .ovp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+}
+
+.ovp-archive-title {
+  text-align: center;
+  
+  span {
+    color: var(--ovp-color-accent);
+  }
+}
+
+.ovp-archive-description {
+  text-align: center;
+  color: var(--ovp-color-text-light);
+  font-size: 1.125rem;
+  max-width: 700px;
+  margin: 0 auto;
+  
+  p {
+    margin: 0;
+  }
+}
+
+/* Posts Grid Section */
+.ovp-posts-section {
+  padding: 3rem 0;
+  
+  .ovp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+}
+
+/* Pagination */
+.ovp-pagination {
+  padding: 2rem 0 3rem;
+  
+  .ovp-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .pagination,
+  .ovp-pagination-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 0.5rem;
+    background: var(--ovp-color-background-card);
+    color: var(--ovp-color-text);
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 1px solid var(--ovp-color-border-light);
+    
+    &:hover {
+      background: var(--ovp-color-accent);
+      color: var(--ovp-color-secondary);
+      border-color: var(--ovp-color-accent);
+      transform: translateY(-2px);
+    }
+    
+    &.current {
+      background: var(--ovp-color-accent);
+      color: var(--ovp-color-secondary);
+      border-color: var(--ovp-color-accent);
+    }
+    
+    &.dots {
+      background: transparent;
+      border: none;
+      cursor: default;
+      
+      &:hover {
+        transform: none;
+        background: transparent;
+      }
+    }
+  }
+}
+
+/* No Posts Found */
+.ovp-no-posts {
+  padding: 4rem 0;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  .ovp-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+}
+
+.ovp-no-posts-content {
+  text-align: center;
+  
+  .ovp-no-posts-icon {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 2rem;
+    opacity: 0.5;
+  }
+  
+  h1 {
+    color: var(--ovp-color-primary);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    color: var(--ovp-color-text-light);
+    font-size: 1.125rem;
+    margin-bottom: 2rem;
+  }
+  
+  .search-form {
+    max-width: 400px;
+    margin: 2rem auto 0;
+    
+    input[type="search"] {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid var(--ovp-color-border-light);
+      border-radius: 6px;
+      background: var(--ovp-color-background-card);
+      color: var(--ovp-color-text);
+      font-size: 1rem;
+      
+      &:focus {
+        outline: none;
+        border-color: var(--ovp-color-accent);
+      }
+    }
+    
+    button[type="submit"] {
+      margin-top: 0.5rem;
+      width: 100%;
+      padding: 1rem;
+      background: var(--ovp-color-accent);
+      color: var(--ovp-color-secondary);
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      
+      &:hover {
+        opacity: 0.85;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}

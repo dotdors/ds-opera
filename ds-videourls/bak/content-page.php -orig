@@ -1,0 +1,95 @@
+<?php
+/**
+ * The original theme template used for displaying video with the videourls plugin
+ *
+
+ */
+?>
+
+<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
+	 <?php edit_post_link( esc_html__( 'Edit', 'quark' ) . ' <i class="fa fa-angle-right"></i>', '<div class="edit-link">', '</div>' ); ?>
+	
+	
+	<div class="entry-content">
+       
+		<?php 
+		if (is_front_page() || is_page("home-page-test")) {?>	
+			<div class="video-container">
+			<video id="myVideo" autoplay muted loop playsinline>
+				<!-- Desktop Video -->
+				<source src="" id="desktop-video-source" type="video/mp4">
+
+				<!-- Mobile Video -->
+				<source src="" id="mobile-video-source" type="video/mp4">
+			</video>
+			</div>
+
+			
+
+			<script>
+  // Function to decode HTML entities
+  function decodeHtmlEntities(encodedString) {
+    var textArea = document.createElement('textarea');
+    textArea.innerHTML = encodedString;
+    return textArea.value;
+  }
+
+  // Function to set the video source based on screen width
+  function setVideoSource() {
+    var screenWidth = window.innerWidth || document.documentElement.clientWidth || document.body.clientWidth;
+
+    // Determine which video source to use based on the screen width
+    var videoSource = (screenWidth <= 760)
+      ? decodeHtmlEntities("<?php echo esc_url(get_post_meta(get_the_ID(), 'mobile_video_url', true)); ?>")
+      : decodeHtmlEntities("<?php echo esc_url(get_post_meta(get_the_ID(), 'desktop_video_url', true)); ?>");
+
+    // Get the video element
+    var myVideo = document.getElementById("myVideo");
+
+    // Check if the current source is different from the new source
+    if (myVideo.src !== videoSource) {
+      // Pause the video and set the new source
+      myVideo.pause();
+      myVideo.src = videoSource;
+
+      // Load and play the new source
+      myVideo.load();
+      myVideo.play();
+    }
+
+     // Detect iOS and add the 'controls' attribute if necessary
+     var isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isiOS) {
+      myVideo.setAttribute("controls", "controls");
+    } else {
+      // Remove 'controls' attribute if not on iOS
+      myVideo.removeAttribute("controls");
+    }
+  }
+
+  // Initial setup
+  setVideoSource();
+
+  // Listen for screen size changes
+  window.addEventListener("resize", setVideoSource);
+</script>
+
+
+
+
+			
+
+				<?php };
+		
+		the_content(); ?>	
+
+		<?php wp_link_pages( array(
+			'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'quark' ),
+			'after' => '</div>',
+			'link_before' => '<span class="page-numbers">',
+			'link_after' => '</span>'
+		) ); ?>
+	</div><!-- /.entry-content -->
+
+</article><!-- /#post -->
+

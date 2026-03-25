@@ -1,0 +1,456 @@
+<?php
+// includes/class-ovp-settings.php
+// Plugin Settings and Configuration
+
+class OVP_Settings {
+    
+    private $option_group = 'ovp_settings';
+    private $option_name = 'ovp_options';
+    
+    public function __construct() {
+        add_action('admin_menu', [$this, 'add_admin_menu']);
+        add_action('admin_init', [$this, 'settings_init']);
+        add_action('wp_ajax_ovp_test_vimeo_connection', [$this, 'test_vimeo_connection']);
+    }
+    
+    /**
+     * Render thumbnail testing tool
+     */
+    public function render_thumbnail_tester() {
+        ?>
+        <div class="ovp-thumbnail-tester" style="background: #fff; padding: 20px; border: 1px solid #ccd0d4; border-radius: 4px; margin: 20px 0;">
+            <h3>🖼️ Vimeo Thumbnail Tester</h3>
+            <p>Test thumbnail fetching for private/premium Vimeo videos using API.</p>
+            <p><strong>Note:</strong> Requires Vimeo API token (set above) for private videos.</p>
+            
+            <table class="form-table">
+                <tr>
+                    <th><label for="test_vimeo_url">Vimeo URL:</label></th>
+                    <td>
+                        <input type="url" id="test_vimeo_url" placeholder="https://vimeo.com/998854250/5a9b90a6c6" style="width: 400px;">
+                        <button type="button" id="test_thumbnail_btn" class="button">Get Thumbnail</button>
+                    </td>
+                </tr>
+            </table>
+            
+            <div id="thumbnail_result" style="margin-top: 20px;"></div>
+        </div>
+        
+        <script>
+        jQuery(document).ready(function($) {
+            $('#test_thumbnail_btn').on('click', function() {
+                var $btn = $(this);
+                var $result = $('#thumbnail_result');
+                var url = $('#test_vimeo_url').val();
+                
+                if (!url) {
+                    alert('Please enter a Vimeo URL');
+                    return;
+                }
+                
+                $btn.prop('disabled', true).text('Fetching...');
+                $result.html('<p>Fetching thumbnail data...</p>');
+                
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: {
+                        action: 'ovp_get_single_thumbnail',
+                        vimeo_url: url,
+                        nonce: '<?php echo wp_create_nonce('ovp_admin_nonce'); ?>'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            var data = response.data;
+                            var html = '<div style="border: 1px solid #ddd; padding: 15px; background: #f9f9f9;">';
+                            html += '<h4>✅ Success! Thumbnail Data:</h4>';
+                            html += '<p><strong>Title:</strong> ' + (data.title || 'N/A') + '</p>';
+                            html += '<p><strong>Duration:</strong> ' + (data.duration || '0') + ' seconds</p>';
+                            html += '<p><strong>Thumbnail URL:</strong><br><input type="text" value="' + data.thumbnail_url + '" style="width: 100%;" readonly onclick="this.select();"></p>';
+                            html += '<p><strong>Preview:</strong><br><img src="' + data.thumbnail_url + '" style="max-width: 300px; height: auto; border: 1px solid #ddd;" onerror="this.style.display=\'none\'; this.nextSibling.style.display=\'block\'"><span style="display:none; color: #dc3232;">Failed to load image</span></p>';
+                            html += '</div>';
+                            $result.html(html);
+                        } else {
+                            $result.html('<div style="color: #dc3232; padding: 10px; background: #ffeaea; border: 1px solid #dc3232;">❌ Error: ' + response.data + '</div>');
+                        }
+                    },
+                    error: function() {
+                        $result.html('<div style="color: #dc3232;">❌ Request failed</div>');
+                    },
+                    complete: function() {
+                        $btn.prop('disabled', false).text('Get Thumbnail');
+                    }
+                });
+            });
+        });
+        </script>
+        <?php
+    }
+    
+    public function add_admin_menu() {
+        add_submenu_page(
+            'edit.php?post_type=video',
+            'Opera Video Settings',
+            'Settings',
+            'manage_options',
+            'ovp-settings',
+            [$this, 'settings_page']
+        );
+    }
+    
+    public function settings_init() {
+        register_setting($this->option_group, $this->option_name, [$this, 'sanitize_options']);
+        
+        // General Settings Section
+        add_settings_section(
+            'ovp_general_section',
+            'General Settings',
+            [$this, 'general_section_callback'],
+            'ovp-settings'
+        );
+        
+        // Vimeo Settings Section
+        add_settings_section(
+            'ovp_vimeo_section',
+            'Vimeo Integration',
+            [$this, 'vimeo_section_callback'],
+            'ovp-settings'
+        );
+        
+        // Access Control Section
+        add_settings_section(
+            'ovp_access_section',
+            'Access Control',
+            [$this, 'access_section_callback'],
+            'ovp-settings'
+        );
+        
+        // Add fields
+        $this->add_settings_fields();
+    }
+    
+    private function add_settings_fields() {
+        $fields = [
+            // General Settings
+            'membership_test_mode' => [
+                'title' => 'Test Mode',
+                'callback' => 'checkbox_field',
+                'section' => 'ovp_general_section',
+                'args' => [
+                    'label' => 'Enable test mode (bypass membership restrictions)',
+                    'description' => 'When enabled, all content will be accessible regardless of membership status.'
+                ]
+            ],
+            'default_video_player_width' => [
+                'title' => 'Default Player Width',
+                'callback' => 'text_field',
+                'section' => 'ovp_general_section',
+                'args' => [
+                    'placeholder' => '100%',
+                    'description' => 'Default width for video players (e.g., 100%, 800px)'
+                ]
+            ],
+            'default_video_player_height' => [
+                'title' => 'Default Player Height',
+                'callback' => 'text_field',
+                'section' => 'ovp_general_section',
+                'args' => [
+                    'placeholder' => '480',
+                    'description' => 'Default height for video players in pixels'
+                ]
+            ],
+            
+            // Vimeo Settings
+            'vimeo_api_token' => [
+                'title' => 'Vimeo API Token',
+                'callback' => 'text_field',
+                'section' => 'ovp_vimeo_section',
+                'args' => [
+                    'type' => 'password',
+                    'description' => 'Your Vimeo API access token for advanced features'
+                ]
+            ],
+            'auto_fetch_oembed' => [
+                'title' => 'Auto-fetch oEmbed',
+                'callback' => 'checkbox_field',
+                'section' => 'ovp_vimeo_section',
+                'args' => [
+                    'label' => 'Automatically fetch oEmbed data when Vimeo URL is saved',
+                    'description' => 'Recommended for better video display'
+                ]
+            ],
+            
+            // Access Control
+            'default_access_level' => [
+                'title' => 'Default Access Level',
+                'callback' => 'select_field',
+                'section' => 'ovp_access_section',
+                'args' => [
+                    'options' => [
+                        'free' => 'Free',
+                        'paid' => 'Paid Members',
+                        'premium' => 'Premium Members',
+                        'admin' => 'Administrators Only'
+                    ],
+                    'description' => 'Default access level for new videos'
+                ]
+            ],
+            'preview_duration' => [
+                'title' => 'Default Preview Duration',
+                'callback' => 'number_field',
+                'section' => 'ovp_access_section',
+                'args' => [
+                    'min' => 10,
+                    'max' => 300,
+                    'placeholder' => '60',
+                    'description' => 'Default preview duration in seconds'
+                ]
+            ]
+        ];
+        
+        foreach ($fields as $field_id => $field) {
+            add_settings_field(
+                $field_id,
+                $field['title'],
+                [$this, $field['callback']],
+                'ovp-settings',
+                $field['section'],
+                array_merge(['field_id' => $field_id], $field['args'])
+            );
+        }
+    }
+    
+    public function general_section_callback() {
+        echo '<p>Configure general plugin settings.</p>';
+    }
+    
+    public function vimeo_section_callback() {
+        echo '<p>Configure Vimeo integration settings.</p>';
+        echo '<p><strong>Note:</strong> API token is optional but enables advanced features like automatic metadata fetching.</p>';
+    }
+    
+    public function access_section_callback() {
+        echo '<p>Configure default access control settings.</p>';
+    }
+    
+    // Field Callbacks
+    public function checkbox_field($args) {
+        $options = get_option($this->option_name, []);
+        $value = isset($options[$args['field_id']]) ? $options[$args['field_id']] : false;
+        
+        echo '<label>';
+        echo '<input type="checkbox" name="' . $this->option_name . '[' . $args['field_id'] . ']" value="1" ' . checked($value, true, false) . '>';
+        echo ' ' . esc_html($args['label']);
+        echo '</label>';
+        
+        if (isset($args['description'])) {
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
+        }
+    }
+    
+    public function text_field($args) {
+        $options = get_option($this->option_name, []);
+        $value = isset($options[$args['field_id']]) ? $options[$args['field_id']] : '';
+        $type = isset($args['type']) ? $args['type'] : 'text';
+        $placeholder = isset($args['placeholder']) ? $args['placeholder'] : '';
+        
+        echo '<input type="' . esc_attr($type) . '" name="' . $this->option_name . '[' . $args['field_id'] . ']" value="' . esc_attr($value) . '" placeholder="' . esc_attr($placeholder) . '" class="regular-text">';
+        
+        if (isset($args['description'])) {
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
+        }
+        
+        // Add test button for Vimeo API token
+        if ($args['field_id'] === 'vimeo_api_token') {
+            echo '<button type="button" id="test-vimeo-connection" class="button button-secondary" style="margin-left: 10px;">Test Connection</button>';
+            echo '<div id="vimeo-test-result"></div>';
+        }
+    }
+    
+    public function number_field($args) {
+        $options = get_option($this->option_name, []);
+        $value = isset($options[$args['field_id']]) ? $options[$args['field_id']] : '';
+        $min = isset($args['min']) ? $args['min'] : '';
+        $max = isset($args['max']) ? $args['max'] : '';
+        $placeholder = isset($args['placeholder']) ? $args['placeholder'] : '';
+        
+        echo '<input type="number" name="' . $this->option_name . '[' . $args['field_id'] . ']" value="' . esc_attr($value) . '" min="' . esc_attr($min) . '" max="' . esc_attr($max) . '" placeholder="' . esc_attr($placeholder) . '" class="small-text">';
+        
+        if (isset($args['description'])) {
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
+        }
+    }
+    
+    public function select_field($args) {
+        $options = get_option($this->option_name, []);
+        $value = isset($options[$args['field_id']]) ? $options[$args['field_id']] : '';
+        
+        echo '<select name="' . $this->option_name . '[' . $args['field_id'] . ']">';
+        foreach ($args['options'] as $option_value => $option_label) {
+            echo '<option value="' . esc_attr($option_value) . '" ' . selected($value, $option_value, false) . '>';
+            echo esc_html($option_label);
+            echo '</option>';
+        }
+        echo '</select>';
+        
+        if (isset($args['description'])) {
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
+        }
+    }
+    
+    public function sanitize_options($input) {
+        $sanitized = [];
+        
+        // Define sanitization rules
+        $sanitization_rules = [
+            'membership_test_mode' => 'boolean',
+            'default_video_player_width' => 'text',
+            'default_video_player_height' => 'number',
+            'vimeo_api_token' => 'text',
+            'auto_fetch_oembed' => 'boolean',
+            'default_access_level' => 'text',
+            'preview_duration' => 'number'
+        ];
+        
+        foreach ($sanitization_rules as $field => $type) {
+            if (!isset($input[$field])) {
+                continue;
+            }
+            
+            switch ($type) {
+                case 'boolean':
+                    $sanitized[$field] = !empty($input[$field]);
+                    break;
+                case 'number':
+                    $sanitized[$field] = intval($input[$field]);
+                    break;
+                case 'text':
+                default:
+                    $sanitized[$field] = sanitize_text_field($input[$field]);
+                    break;
+            }
+        }
+        
+        return $sanitized;
+    }
+    
+    public function settings_page() {
+        ?>
+        <div class="wrap">
+            <h1>Opera Video Plugin Settings</h1>
+            
+            <div class="ovp-settings-header">
+                <p>Configure your Opera Video Plugin settings below.</p>
+            </div>
+            
+            <form method="post" action="options.php">
+                <?php
+                settings_fields($this->option_group);
+                do_settings_sections('ovp-settings');
+                submit_button();
+                ?>
+            </form>
+            
+            <div class="ovp-settings-info">
+                <h3>Plugin Information</h3>
+                <table class="form-table">
+                    <tr>
+                        <th>Plugin Version:</th>
+                        <td><?php echo defined('OVP_VERSION') ? OVP_VERSION : '0.2'; ?></td>
+                    </tr>
+                    <tr>
+                        <th>WordPress Version:</th>
+                        <td><?php echo get_bloginfo('version'); ?></td>
+                    </tr>
+                    <tr>
+                        <th>PHP Version:</th>
+                        <td><?php echo PHP_VERSION; ?></td>
+                    </tr>
+                    <tr>
+                        <th>MemberPress Status:</th>
+                        <td><?php echo class_exists('MeprUtils') ? '<span style="color: green;">Active</span>' : '<span style="color: red;">Not Active</span>'; ?></td>
+                    </tr>
+                </table>
+            </div>
+            
+            <?php $this->render_thumbnail_tester(); ?>
+        </div>
+        
+        <script>
+        jQuery(document).ready(function($) {
+            $('#test-vimeo-connection').on('click', function() {
+                var $button = $(this);
+                var $result = $('#vimeo-test-result');
+                var token = $('input[name="ovp_options[vimeo_api_token]"]').val();
+                
+                if (!token) {
+                    $result.html('<p style="color: red;">Please enter a Vimeo API token first.</p>');
+                    return;
+                }
+                
+                $button.prop('disabled', true).text('Testing...');
+                
+                $.ajax({
+                    url: ajaxurl,
+                    type: 'POST',
+                    data: {
+                        action: 'ovp_test_vimeo_connection',
+                        token: token,
+                        nonce: '<?php echo wp_create_nonce('ovp_test_vimeo'); ?>'
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $result.html('<p style="color: green;">✓ Connection successful!</p>');
+                        } else {
+                            $result.html('<p style="color: red;">✗ Connection failed: ' + response.data + '</p>');
+                        }
+                    },
+                    error: function() {
+                        $result.html('<p style="color: red;">✗ Request failed</p>');
+                    },
+                    complete: function() {
+                        $button.prop('disabled', false).text('Test Connection');
+                    }
+                });
+            });
+        });
+        </script>
+        <?php
+    }
+    
+    public function test_vimeo_connection() {
+        if (!wp_verify_nonce($_POST['nonce'], 'ovp_test_vimeo')) {
+            wp_die('Security check failed');
+        }
+        
+        $token = sanitize_text_field($_POST['token']);
+        
+        $response = wp_remote_get('https://api.vimeo.com/me', [
+            'headers' => [
+                'Authorization' => 'Bearer ' . $token,
+                'Content-Type' => 'application/json'
+            ],
+            'timeout' => 30
+        ]);
+        
+        if (is_wp_error($response)) {
+            wp_send_json_error($response->get_error_message());
+        }
+        
+        $status_code = wp_remote_retrieve_response_code($response);
+        
+        if ($status_code === 200) {
+            wp_send_json_success('API connection successful');
+        } else {
+            wp_send_json_error('API returned status code: ' . $status_code);
+        }
+    }
+    
+    // Helper method to get option values
+    public static function get_option($key, $default = null) {
+        $options = get_option('ovp_options', []);
+        return isset($options[$key]) ? $options[$key] : $default;
+    }
+}
+
+new OVP_Settings();

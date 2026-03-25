@@ -1,0 +1,208 @@
+/* assets/css/editor.css - Custom Video Editor Styles */
+
+.ovp-video-editor {
+    background: #fff;
+    margin: -6px -12px -12px -12px;
+    padding: 20px;
+}
+
+.ovp-editor-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    max-width: 100%;
+}
+
+.ovp-section {
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.ovp-section h3 {
+    margin: 0 0 15px 0;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #23282d;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 8px;
+}
+
+/* Video Preview Section */
+.ovp-video-preview {
+    text-align: center;
+}
+
+.ovp-thumbnail-preview {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.ovp-duration-overlay {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.ovp-no-thumbnail {
+    padding: 40px;
+    text-align: center;
+    background: #f1f1f1;
+    border: 2px dashed #ccc;
+    border-radius: 4px;
+}
+
+.ovp-placeholder-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.ovp-auto-fetched-notice {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #d4edda;
+    color: #155724;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.ovp-auto-fetched-notice .dashicons {
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+/* Form Elements */
+.ovp-section .form-table {
+    margin: 0;
+}
+
+.ovp-section .form-table th {
+    width: 120px;
+    padding: 8px 0;
+    font-weight: 600;
+}
+
+.ovp-section .form-table td {
+    padding: 8px 0;
+}
+
+.ovp-section input[type="text"],
+.ovp-section input[type="url"],
+.ovp-section input[type="number"],
+.ovp-section select {
+    width: 100%;
+    max-width: 400px;
+}
+
+.ovp-section .large-text {
+    width: 100%;
+}
+
+.ovp-section .small-text {
+    width: 80px;
+}
+
+.ovp-section .widefat {
+    width: 100%;
+}
+
+/* Categories */
+.ovp-category-list {
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    padding: 10px;
+    background: #fff;
+    border-radius: 4px;
+}
+
+.ovp-category-item {
+    display: block;
+    padding: 5px 0;
+    margin: 0;
+    font-weight: normal;
+}
+
+.ovp-category-item input[type="checkbox"] {
+    margin-right: 8px;
+}
+
+/* Quick Actions */
+.ovp-actions .button {
+    width: 100%;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+/* Description Editor */
+.ovp-description .wp-editor-container {
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .ovp-editor-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .ovp-editor-sidebar {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .ovp-video-editor {
+        margin: -6px;
+        padding: 10px;
+    }
+    
+    .ovp-editor-grid {
+        gap: 15px;
+    }
+    
+    .ovp-section {
+        padding: 15px;
+    }
+}
+
+/* Hide the default editor area */
+#postdivrich {
+    display: none;
+}
+
+/* Improve the title area */
+#title {
+    font-size: 1.4em;
+    padding: 8px 12px;
+}
+
+/* Status and visibility in a better location */
+.misc-pub-section {
+    border-top: 1px solid #e5e5e5;
+    padding: 6px 10px 8px;
+}
+
+/* Clean up the submit box */
+#submitdiv {
+    background: #f9f9f9;
+    border: 1px solid #e5e5e5;
+}
+
+#submitdiv h2 {
+    background: #23282d;
+    color: #fff;
+    margin: 0;
+    padding: 8px 12px;
+}

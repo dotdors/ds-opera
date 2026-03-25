@@ -1,0 +1,490 @@
+// out: false
+// Access Control, Restrictions, Preview, and Buttons
+
+/* Restricted Content */
+.ovp-restricted-content {
+  background: var(--ovp-color-background-alt);
+  border: 2px solid var(--ovp-color-border-light);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.ovp-access-message {
+  text-align: center;
+  padding: 2rem;
+  
+  h2,
+  h3 {
+    margin-bottom: 1rem;
+    color: var(--ovp-color-primary);
+    font-size: 1.8rem;
+  }
+  
+  p {
+    margin-bottom: 1.5rem;
+    color: var(--ovp-color-text-light);
+    font-size: 1.1rem;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.ovp-access-actions,
+.ovp-access-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Restricted Hero Section */
+.ovp-restricted-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  
+  img {
+    filter: blur(8px) brightness(0.4);
+  }
+}
+
+.ovp-restricted-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 20, 20, 0.95) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ovp-hero-restricted .ovp-lock-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Preview Functionality */
+.ovp-preview-player {
+  position: relative;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ovp-preview-overlay,
+.ovp-preview-overlay-full {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--ovp-overlay-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  border-radius: 8px;
+}
+
+.ovp-preview-message,
+.ovp-preview-message-full {
+  background: var(--ovp-color-background-card);
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 400px;
+  margin: 1rem;
+  border: 1px solid var(--ovp-color-border-light);
+  
+  h3 {
+    color: var(--ovp-color-primary);
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    color: var(--ovp-color-text-light);
+    margin-bottom: 1.5rem;
+  }
+  
+  a {
+    color: var(--ovp-color-accent);
+    text-decoration: none;
+    font-weight: 600;
+  }
+}
+
+/* Buttons */
+.ovp-btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ovp-btn-login {
+  background: var(--ovp-button-state1);
+  color: var(--ovp-color-primary);
+  border-color: var(--ovp-color-text-muted);
+  
+  &:hover {
+    background: var(--ovp-button-state2);
+    border-color: var(--ovp-color-text-light);
+  }
+}
+
+.ovp-btn-primary,
+.ovp-signup-btn {
+  background: var(--ovp-color-accent);
+  color: var(--ovp-color-primary);
+  border-color: var(--ovp-color-accent);
+  
+  &:hover {
+    background: var(--ovp-color-hover);
+    border-color: var(--ovp-color-hover);
+  }
+}
+
+.ovp-btn-outline {
+  background: transparent;
+  color: var(--ovp-color-accent);
+  border-color: var(--ovp-color-accent);
+  
+  &:hover {
+    background: var(--ovp-color-accent);
+    color: var(--ovp-color-primary);
+  }
+}
+// ========================================
+// FORM FIELD STYLES
+// ========================================
+
+/* Form Fields - Base Styles */
+.ovp-form {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.ovp-form-group {
+  margin-bottom: var(--ovp-spacing-md, 1rem);
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.ovp-form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ovp-color-text);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.ovp-form-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: var(--ovp-font-primary);
+  color: var(--ovp-color-text);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+  }
+  
+  &:focus {
+    outline: none;
+    border-color: var(--ovp-color-accent);
+    background: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 3px rgba(227, 85, 79, 0.1);
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.ovp-form-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: auto;
+    margin: 0;
+  }
+  
+  label {
+    margin: 0;
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: var(--ovp-color-text-light);
+  }
+}
+
+.ovp-form-message {
+  display: none;
+  margin-top: 1rem;
+  padding: 0.75rem;
+  font-size: 0.875rem;
+  border-radius: 6px;
+  
+  &.ovp-form-error {
+    display: block;
+    color: #ff6b6b;
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 3px solid #ff6b6b;
+  }
+  
+  &.ovp-form-success {
+    display: block;
+    color: #51cf66;
+    background: rgba(81, 207, 102, 0.1);
+    border-left: 3px solid #51cf66;
+  }
+}
+
+.ovp-form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  
+  .button {
+    flex: 1;
+  }
+}
+
+/* Frontend Login - Restricted Content Context */
+.ovp-restricted-login {
+  .ovp-login-toggle {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    
+    summary {
+      list-style: none;
+      cursor: pointer;
+      
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+  }
+  
+  .ovp-login-form {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: rgba(20, 20, 20, 0.8);
+    border-radius: 8px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    
+    .ovp-form-group {
+      margin-bottom: 1rem;
+    }
+    
+    .ovp-form-actions {
+      margin-top: 1.5rem;
+    }
+  }
+}
+
+/* Standalone Login Page Styles */
+.ovp-standalone-login {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+  
+  .ovp-login-form {
+    text-align: left;
+    background: rgba(20, 20, 20, 0.6);
+    padding: 2rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .ovp-signup-link {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--ovp-color-text-light);
+    font-size: 0.9rem;
+    
+    a {
+      color: var(--ovp-color-accent);
+      text-decoration: none;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  // Thank you message
+  .ovp-thank-you-message {
+    padding: 3rem 2rem;
+    
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--ovp-color-primary);
+    }
+    
+    p {
+      font-size: 1.125rem;
+      color: var(--ovp-color-text-light);
+      line-height: 1.6;
+    }
+  }
+  
+  // Upgrade message
+  .ovp-upgrade-message {
+    padding: 3rem 2rem;
+    
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: var(--ovp-color-primary);
+    }
+    
+    p {
+      font-size: 1.125rem;
+      color: var(--ovp-color-text-light);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    
+    .ovp-btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      font-size: 1.125rem;
+    }
+  }
+}
+
+// Loading State
+.ovp-login-form.is-loading {
+  opacity: 0.6;
+  pointer-events: none;
+  
+  .button {
+    position: relative;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+  }
+}
+
+@keyframes spin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .ovp-restricted-login {
+    .ovp-login-toggle {
+      max-width: 100%;
+    }
+    
+    .ovp-login-form {
+      padding: 1rem;
+    }
+  }
+  
+  .ovp-standalone-login {
+    padding: 1rem;
+    
+    .ovp-login-form {
+      padding: 1.5rem;
+    }
+    
+    .ovp-thank-you-message,
+    .ovp-upgrade-message {
+      padding: 2rem 1rem;
+      
+      h2 {
+        font-size: 1.5rem;
+      }
+      
+      p {
+        font-size: 1rem;
+      }
+    }
+  }
+}
+/* Toggle behavior for login form */
+.ovp-login-toggle {
+  /* Hide message content when details is open */
+  &[open] ~ .ovp-access-message-content,
+  &[open] {
+    .ovp-signin-button {
+      display: none;
+    }
+  }
+}
+
+/* Make sure message content is above the details */
+.ovp-access-message-content {
+  margin-bottom: 1.5rem;
+}
+
+/* Subscribe link styling */
+.ovp-subscribe-link {
+  margin-top: 1rem;
+  text-align: center;
+  color: var(--ovp-color-text-light);
+  font-size: 0.9rem;
+  
+  .ovp-subscribe-link-text {
+    color: var(--ovp-color-accent);
+    text-decoration: none;
+    font-weight: 600;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+/* Adjust button container layout */
+.ovp-access-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+}

@@ -1,0 +1,63 @@
+// out: false
+// Opera Video Plugin - CSS Custom Properties (compiles to frontend.css)
+
+:root {
+  /* Dark Mode Theme (Default) */
+  --ovp-color-primary: #ffffff;
+  --ovp-color-secondary: #fac9c7;
+  --ovp-color-accent: #e3554f;
+  --ovp-color-text: #ffffff;
+  --ovp-color-text-light: #dfdfdf;
+  --ovp-color-text-muted: #b0b0b0;
+  --ovp-color-background: #141414;
+  --ovp-color-background-alt: #1f1f1f;
+  --ovp-color-background-card: #262626;
+  --ovp-color-border: #e3554f;
+  --ovp-color-border-light: #333333;
+    --ovp-button-state1: #6e6e6e;
+    --ovp-button-state2: hsl(2, 76%, 33%);
+  /* Interactive States */
+  --ovp-color-hover: #ff6b63;
+  --ovp-color-focus: #e3554f;
+  --ovp-color-success: #27ae60;
+  --ovp-color-warning: #f39c12;
+  --ovp-color-error: #e74c3c;
+  --ovp-color-info: #3498db;
+  
+  /* Transparency Values */
+  --ovp-overlay-dark: rgba(20, 20, 20, 0.9);
+  --ovp-overlay-medium: rgba(20, 20, 20, 0.7);
+  --ovp-shadow: rgba(0, 0, 0, 0.3);
+  --ovp-shadow-light: rgba(0, 0, 0, 0.15);
+}
+
+
+/* Light Mode Theme (Optional - can be toggled) */
+[data-ovp-theme="light"] {
+  --ovp-color-primary: #2c3e50;
+  --ovp-color-secondary: #3498db;
+  --ovp-color-accent: #007cba;
+  --ovp-color-text: #333333;
+  --ovp-color-text-light: #666666;
+  --ovp-color-text-muted: #999999;
+  --ovp-color-background: #ffffff;
+  --ovp-color-background-alt: #f8f9fa;
+  --ovp-color-background-card: #ffffff;
+  --ovp-color-border: #007cba;
+  --ovp-color-border-light: #e9ecef;
+  
+  --ovp-color-hover: #005a87;
+  --ovp-color-focus: #007cba;
+  --ovp-overlay-dark: rgba(0, 0, 0, 0.9);
+  --ovp-overlay-medium: rgba(0, 0, 0, 0.7);
+  --ovp-shadow: rgba(0, 0, 0, 0.15);
+  --ovp-shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+// if NOT Video plugin pages + search + archives -> skinny container
+body:not(.ovp-archive-page):not(.ovp-single-page):not(.archive) {
+  main .container {
+    max-width: var(--content-max-width); 
+  }
+  
+}

@@ -1,0 +1,141 @@
+<?php
+// includes/class-ovp-templates.php
+// Template system for Opera Video Plugin
+
+class OVP_Template_System {
+    
+    public function __construct() {
+        add_filter('single_template', [$this, 'load_video_template']);
+        add_filter('archive_template', [$this, 'load_video_archive_template']);
+        add_filter('taxonomy_template', [$this, 'load_video_taxonomy_template']);
+        add_action('wp_enqueue_scripts', [$this, 'enqueue_template_styles']);
+    }
+    
+    /**
+     * Load custom single video template
+     */
+    public function load_video_template($template) {
+        if (is_singular('video')) {
+            // Check if theme has custom template first
+            $theme_template = locate_template(['single-video.php']);
+            if ($theme_template) {
+                return $theme_template;
+            }
+            
+            // Use plugin template as fallback
+            $plugin_template = plugin_dir_path(dirname(__FILE__)) . 'templates/single-video.php';
+            if (file_exists($plugin_template)) {
+                return $plugin_template;
+            }
+        }
+        
+        return $template;
+    }
+    
+    /**
+     * Load custom video archive template
+     */
+    public function load_video_archive_template($template) {
+        if (is_post_type_archive('video')) {
+            $theme_template = locate_template(['archive-video.php']);
+            if ($theme_template) {
+                return $theme_template;
+            }
+            
+            $plugin_template = plugin_dir_path(dirname(__FILE__)) . 'templates/archive-video.php';
+            if (file_exists($plugin_template)) {
+                return $plugin_template;
+            }
+        }
+        
+        return $template;
+    }
+    
+    /**
+     * Load custom video category taxonomy template
+     */
+    public function load_video_taxonomy_template($template) {
+        if (is_tax('video_category')) {
+            $term = get_queried_object();
+            
+            // Special handling for livestream category
+            if ($term && $term->slug === 'livestream') {
+                $theme_template = locate_template(['taxonomy-video_category-livestream.php']);
+                if ($theme_template) {
+                    return $theme_template;
+                }
+                
+                $plugin_template = plugin_dir_path(dirname(__FILE__)) . 'templates/taxonomy-video_category-livestream.php';
+                if (file_exists($plugin_template)) {
+                    return $plugin_template;
+                }
+            }
+            
+            // General video category template
+            $theme_template = locate_template(['taxonomy-video_category.php']);
+            if ($theme_template) {
+                return $theme_template;
+            }
+            
+            $plugin_template = plugin_dir_path(dirname(__FILE__)) . 'templates/taxonomy-video_category.php';
+            if (file_exists($plugin_template)) {
+                return $plugin_template;
+            }
+        }
+        
+        return $template;
+    }
+    
+    /**
+     * Enqueue styles for plugin templates
+     */
+    public function enqueue_template_styles() {
+        if (is_singular('video') || is_post_type_archive('video') || is_tax('video_category')) {
+            wp_enqueue_style(
+                'ovp-frontend', 
+                plugin_dir_url(dirname(__FILE__)) . 'assets/css/frontend.css', 
+                [], 
+                filemtime(plugin_dir_path(dirname(__FILE__)) . 'assets/css/frontend.css')
+            );
+            
+            // Single video page styles
+            if (is_singular('video')) {
+                wp_enqueue_style(
+                    'ovp-single-video', 
+                    plugin_dir_url(dirname(__FILE__)) . 'assets/css/single-video.css', 
+                    ['ovp-frontend'], 
+                    filemtime(plugin_dir_path(dirname(__FILE__)) . 'assets/css/single-video.css')
+                );
+            }
+            
+            // Special styles for livestream archive
+            if (is_tax('video_category', 'livestream')) {
+                wp_enqueue_style(
+                    'ovp-livestream-archive', 
+                    plugin_dir_url(dirname(__FILE__)) . 'assets/css/livestream-archive.css', 
+                    ['ovp-frontend'], 
+                    filemtime(plugin_dir_path(dirname(__FILE__)) . 'assets/css/livestream-archive.css')
+                );
+            }
+        }
+    }
+    
+    /**
+     * Helper function to get template part
+     */
+    public static function get_template_part($template_name, $variables = []) {
+        $template_path = plugin_dir_path(dirname(__FILE__)) . 'templates/parts/' . $template_name . '.php';
+        
+        if (file_exists($template_path)) {
+            // Extract variables for use in template
+            if (!empty($variables)) {
+                extract($variables);
+            }
+            
+            include $template_path;
+        }
+    }
+}
+
+// Initialize the template system
+new OVP_Template_System();

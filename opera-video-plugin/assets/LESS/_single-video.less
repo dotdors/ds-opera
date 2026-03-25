@@ -1,0 +1,501 @@
+// out: false
+// single-video.less
+// Styles for single video template without hero overlay
+
+// Full-width video player
+.ovp-video-section {
+  position: relative;
+  width: 100%;
+  background: #000;
+  margin-bottom: 0;
+}
+
+.ovp-video-player-full {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+  
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+}
+
+// Access restricted states
+.ovp-access-required-full {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #000;
+}
+
+.ovp-restricted-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.ovp-restricted-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3px);
+}
+
+.ovp-restricted-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 20, 20, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ovp-access-message-full {
+  text-align: center;
+  color: var(--color-primary, #fff);
+  padding: 2rem;
+  
+  .ovp-lock-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+    color: var(--color-accent, #e3554f);
+  }
+  
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary, #fff);
+  }
+  
+  p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: var(--color-text-light, #dfdfdf);
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+// Content below video
+.ovp-content-wrapper {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+.ovp-video-header-below {
+  margin-bottom: 2rem;
+}
+
+.ovp-production-breadcrumb {
+  margin-bottom: 1rem;
+  
+  .ovp-production-link {
+    color: var(--color-accent, #e3554f);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    
+    &:hover {
+      color: var(--color-hover, #ff6b63);
+      text-decoration: underline;
+    }
+  }
+}
+
+.ovp-video-title-below {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--color-primary, #fff);
+  font-weight: 700;
+}
+
+// Video metadata below title
+.ovp-video-meta-below {
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--color-border-light, #333);
+  margin-bottom: 2rem;
+}
+
+.ovp-meta-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.ovp-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  
+  .ovp-meta-label {
+    font-weight: 600;
+    color: var(--color-text-light, #dfdfdf);
+  }
+  
+  .ovp-meta-value {
+    color: var(--color-text, #fff);
+  }
+}
+
+// Category badges - plain text, colored by type
+.ovp-category-badge {
+  font-size: 0.8rem;
+  font-weight: 400;
+  
+  &.ovp-category-livestream { color: #e74c3c; }
+  &.ovp-category-extras { color: #f39c12; }
+  &.ovp-category-archive { color: #95a5a6; }
+  &.ovp-category-trailer { color: #9b59b6; }
+  &.ovp-category-podcast { color: #1abc9c; }
+}
+
+// Access badge - subtle text
+.ovp-access-badge {
+  font-size: 0.8rem;
+  font-weight: 400;
+  
+  &.ovp-access-free { color: var(--color-text-light, #dfdfdf); }
+  &.ovp-access-paid { color: #f39c12; }
+  &.ovp-access-premium { color: #8e44ad; }
+  &.ovp-access-admin { color: #e74c3c; }
+}
+
+// Description section
+.ovp-description-below {
+  margin-bottom: 2rem;
+  line-height: 1.7;
+  color: var(--color-text, #fff);
+  
+  p {
+    margin-bottom: 1rem;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.ovp-read-more-btn {
+  margin-top: 1rem;
+  padding: 0;
+  background: none;
+  color: var(--color-accent, #e3554f);
+  border: none;
+  cursor: pointer;
+  font-weight: 400;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    color: var(--color-hover, #ff6b63);
+  }
+}
+
+// Sponsor section
+.ovp-sponsor-section {
+  background: var(--color-background-alt, #1f1f1f);
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-border-light, #333);
+  margin-bottom: 2rem;
+  text-align: center;
+  
+  h4 {
+    color: var(--color-text-light, #dfdfdf);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  
+  .ovp-sponsor-logo {
+    max-width: 200px;
+    height: auto;
+    display: inline-block;
+  }
+  
+  .ovp-sponsor-text {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--color-accent, #e3554f);
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Related videos section - matching production page styling
+.ovp-related-section {
+  background: var(--color-background-alt, #1f1f1f);
+  padding: 3rem 0;
+  border-top: 1px solid var(--color-border-light, #333);
+  
+  h3 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--color-primary, #fff);
+    text-align: center;
+  }
+}
+
+.ovp-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.ovp-video-card {
+  background: var(--color-background-card, #262626);
+  overflow: hidden;
+  transition: all 0.3s ease;
+  position: relative;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    
+    .ovp-hover-details {
+      opacity: 1;
+      visibility: visible;
+    }
+  }
+  
+  .ovp-video-link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+}
+
+.ovp-video-thumbnail {
+  position: relative;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--color-background-alt, #1f1f1f);
+  
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+  
+  .ovp-no-thumb {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-muted, #b0b0b0);
+    
+    .ovp-video-icon {
+      font-size: 2rem;
+    }
+  }
+  
+  .ovp-duration-overlay {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.9);
+    color: var(--color-primary, #fff);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 3;
+  }
+  
+  .ovp-lock-overlay {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--color-accent, #e3554f);
+    padding: 4px;
+    border-radius: 50%;
+    z-index: 3;
+    
+    .ovp-lock-badge {
+      display: block;
+      width: 20px;
+      height: 20px;
+      text-align: center;
+      line-height: 1;
+      font-size: 0.9rem;
+    }
+  }
+}
+
+// Hover Details Overlay (matching production page)
+.ovp-hover-details {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.7) 50%,
+    rgba(0, 0, 0, 0.95) 100%
+  );
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+  z-index: 2;
+  padding: 1rem;
+  display: flex;
+  align-items: flex-end;
+  
+  .ovp-hover-info {
+    color: var(--color-primary, #fff);
+    
+    h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 0.85rem;
+      margin: 0 0 0.5rem 0;
+      color: var(--color-text-light, #dfdfdf);
+      line-height: 1.3;
+    }
+  }
+  
+  .ovp-hover-categories {
+    margin-bottom: 0.75rem;
+    
+    .ovp-category-tag {
+      background: var(--color-background-alt, #1f1f1f);
+      color: var(--color-text, #fff);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 0.7rem;
+      margin-right: 4px;
+      display: inline-block;
+    }
+  }
+  
+  .ovp-hover-access {
+    .ovp-watch-btn {
+      background: var(--color-accent, #e3554f);
+      color: var(--color-primary, #fff);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+    }
+    
+    .ovp-restricted-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--color-text-light, #dfdfdf);
+      padding: 0.4rem 0.75rem;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+// Buttons
+.ovp-access-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+// Responsive
+@media (max-width: 768px) {
+  .ovp-content-wrapper {
+    padding: 2rem 1rem;
+  }
+  
+  .ovp-video-title-below {
+    font-size: 1.8rem;
+  }
+  
+  .ovp-meta-items {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .ovp-related-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .ovp-access-message-full {
+    h3 {
+      font-size: 1.5rem;
+    }
+    
+    p {
+      font-size: 1rem;
+    }
+  }
+  
+  .ovp-description-below,
+  .ovp-sponsor-section {
+    padding: 1.5rem;
+  }
+}
+// for hide menu on vid page - only affects video section on video pages
+.single-video {
+    .ovp-video-section {
+        margin-top: -92px;
+    }
+  .ovp-video-player-full {
+        // Full viewport minus buffer for controls
+        max-width: calc((100vh - 30px) / 0.5625);
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+  .ovp-video-title-below {
+    font-size: 1.5rem;
+  }
+  
+  .ovp-related-section h3 {
+    font-size: 1.5rem;
+  }
+  
+  .ovp-access-buttons {
+    flex-direction: column;
+    align-items: center;
+    
+    .ovp-btn {
+      width: 100%;
+      max-width: 200px;
+    }
+  }
+}

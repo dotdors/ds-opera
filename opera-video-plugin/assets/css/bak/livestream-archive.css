@@ -1,0 +1,384 @@
+:root {
+  --ovp-live-red: #e74c3c;
+  --ovp-overlay-dark: rgba(0, 0, 0, 0.9);
+  --ovp-overlay-medium: rgba(0, 0, 0, 0.8);
+}
+/* Livestream Archive Layout */
+.ovp-livestream-archive {
+  background: var(--color-background);
+  color: var(--color-text);
+  min-height: 100vh;
+  padding: var(--spacing-xl) 0;
+}
+.ovp-livestream-archive .ovp-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+}
+/* Archive Header */
+.ovp-archive-header {
+  text-align: center;
+  margin-bottom: var(--spacing-xl);
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 2px solid var(--color-border);
+}
+.ovp-archive-header .ovp-archive-title {
+  font-family: var(--font-primary);
+  font-size: var(--font-size-4xl);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin: 0 0 var(--spacing-md) 0;
+  color: var(--color-primary);
+  text-transform: uppercase;
+}
+.ovp-archive-header .ovp-archive-description {
+  font-size: var(--font-size-large);
+  color: var(--color-text-light);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: var(--line-height-base);
+}
+/* Livestream Grid */
+.ovp-livestream-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-xl);
+}
+/* Individual Livestream Cards */
+.ovp-livestream-card {
+  position: relative;
+  background: var(--color-background);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.ovp-livestream-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.ovp-livestream-card:hover .ovp-hover-overlay {
+  opacity: 1;
+  visibility: visible;
+}
+.ovp-livestream-card:hover .ovp-card-image img {
+  transform: scale(1.05);
+}
+.ovp-livestream-card.restricted {
+  opacity: 0.9;
+}
+.ovp-livestream-card .ovp-card-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+/* Card Image Container */
+.ovp-card-image {
+  position: relative;
+  aspect-ratio: 2/3;
+  overflow: hidden;
+  background: var(--color-background-alt);
+}
+.ovp-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.ovp-card-image .ovp-placeholder-image {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--color-background-alt), var(--color-background));
+  color: var(--color-text-muted);
+}
+.ovp-card-image .ovp-placeholder-image .ovp-video-icon {
+  font-size: 4rem;
+}
+/* Status Badges - Two-tier system */
+.ovp-status-badge {
+  position: absolute;
+  top: var(--spacing-md);
+  left: var(--spacing-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  z-index: 3;
+}
+.ovp-status-badge .ovp-livestream-badge {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: var(--ovp-live-red);
+  color: var(--color-primary);
+  animation: pulse 2s infinite;
+}
+.ovp-status-badge .ovp-air-status {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--color-text-light);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+/* Access Restriction Overlay - small lock top right */
+.ovp-access-overlay {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.7);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 1rem;
+  z-index: 3;
+  width: auto;
+  height: auto;
+}
+.ovp-access-overlay .ovp-lock-icon {
+  display: block;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.ovp-access-overlay.ovp-lock-paid .ovp-lock-icon {
+  color: #ffd700;
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+}
+/* Hover Overlay with Details */
+.ovp-hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.5) 40%, rgba(0, 0, 0, 0.85) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.9) 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+  z-index: 2;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.ovp-hover-overlay .ovp-hover-content {
+  color: var(--color-primary);
+}
+.ovp-hover-overlay .ovp-hover-production {
+  margin-bottom: var(--spacing-sm);
+}
+.ovp-hover-overlay .ovp-hover-production strong {
+  font-size: var(--font-size-large);
+  color: var(--color-secondary);
+  display: block;
+}
+.ovp-hover-overlay .ovp-hover-production .ovp-composer {
+  font-size: var(--font-size-small);
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+.ovp-hover-overlay .ovp-hover-release-date {
+  font-size: var(--font-size-small);
+  color: var(--color-text-light);
+  margin-bottom: var(--spacing-sm);
+}
+.ovp-hover-overlay .ovp-hover-release-date strong {
+  color: var(--color-secondary);
+}
+.ovp-hover-overlay .ovp-hover-description,
+.ovp-hover-overlay .ovp-hover-cast {
+  position: relative;
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-light);
+  max-height: 8em;
+  overflow: hidden;
+}
+.ovp-hover-overlay .ovp-hover-description p,
+.ovp-hover-overlay .ovp-hover-cast p {
+  margin: 0 0 var(--spacing-xs) 0;
+}
+.ovp-hover-overlay .ovp-hover-description .ovp-description-fade,
+.ovp-hover-overlay .ovp-hover-cast .ovp-description-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2em;
+  background: linear-gradient(to bottom, transparent 0%, rgba(20, 20, 20, 0.95) 100%);
+  pointer-events: none;
+}
+.ovp-hover-overlay .ovp-hover-access {
+  margin-top: auto;
+  padding-top: var(--spacing-md);
+}
+.ovp-hover-overlay .ovp-hover-access .ovp-access-granted {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: var(--ovp-live-red);
+  color: var(--color-primary);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-small);
+  display: inline-block;
+}
+.ovp-hover-overlay .ovp-hover-access .ovp-access-granted.ovp-access-inactive {
+  background: rgba(150, 150, 150, 0.6);
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0.7;
+}
+.ovp-hover-overlay .ovp-hover-access .ovp-access-required {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 3px;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-text-light);
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--border-radius);
+  font-size: var(--font-size-small);
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+/* Card Title (Always Visible) */
+.ovp-card-title {
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: var(--color-background-card);
+  border-top: 1px solid var(--color-border);
+}
+.ovp-card-title h2 {
+  font-size: var(--font-size-large);
+  font-weight: 600;
+  margin: 0;
+  color: var(--color-primary);
+  line-height: var(--line-height-tight);
+}
+/* No Videos State */
+.ovp-no-videos {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: var(--spacing-2xl);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-large);
+}
+/* Pagination */
+.ovp-pagination {
+  margin-top: var(--spacing-2xl);
+  text-align: center;
+}
+.ovp-pagination .nav-links {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+}
+.ovp-pagination .nav-links a,
+.ovp-pagination .nav-links span {
+  padding: var(--spacing-sm) var(--spacing-md);
+  background: var(--color-background-card);
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+  border: 1px solid var(--color-border);
+}
+.ovp-pagination .nav-links a:hover,
+.ovp-pagination .nav-links span:hover,
+.ovp-pagination .nav-links a.current,
+.ovp-pagination .nav-links span.current {
+  background: var(--color-accent);
+  color: var(--color-primary);
+  border-color: var(--color-accent);
+}
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .ovp-livestream-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--spacing-lg);
+  }
+}
+@media (max-width: 768px) {
+  .ovp-livestream-archive .ovp-container {
+    padding: 0 var(--spacing-md);
+  }
+  .ovp-archive-header .ovp-archive-title {
+    font-size: var(--font-size-3xl);
+  }
+  .ovp-livestream-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-lg);
+  }
+  .ovp-hover-overlay {
+    opacity: 1;
+    visibility: visible;
+    background: linear-gradient(to bottom, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, 0.8) 70%, rgba(20, 20, 20, 0.95) 100%);
+  }
+  .ovp-card-title {
+    display: none;
+  }
+}
+@media (max-width: 480px) {
+  .ovp-archive-header .ovp-archive-title {
+    font-size: var(--font-size-2xl);
+  }
+  .ovp-hover-overlay {
+    padding: var(--spacing-md);
+  }
+  .ovp-status-badge {
+    top: var(--spacing-sm);
+    left: var(--spacing-sm);
+  }
+}
+/* Access Restriction Overlay */
+.ovp-access-overlay {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  background: rgba(0, 0, 0, 0.8);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: 4px;
+  font-size: 1.2rem;
+  z-index: 3;
+  width: auto;
+  height: auto;
+}
+.ovp-access-overlay .ovp-lock-icon {
+  display: block;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.ovp-access-overlay.ovp-lock-paid .ovp-lock-icon {
+  color: #ffd700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+}

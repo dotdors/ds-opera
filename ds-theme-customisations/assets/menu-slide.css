@@ -1,0 +1,298 @@
+/* ===== SIDE SLIDING MENU STYLES ===== */
+/* Add to ds-theme-customizations/assets/menu-slide.css */
+
+body {
+  overflow-x: hidden !important;
+}
+
+/* ===== MENU OVERLAY ===== */
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 20, 20, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 900; /* Below sponsor (999) and menu (1001), above all content */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  pointer-events: none;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Force hamburger to always display */
+.mobile-menu-toggle {
+  display: block !important;
+  background: none;
+  border: none;
+  padding: var(--spacing-sm, 0.5rem);
+  cursor: pointer;
+  z-index: 1002;
+  position: relative;
+}
+
+/* Hamburger icon */
+.hamburger {
+  display: block;
+  width: 28px;
+  height: 22px;
+  position: relative;
+}
+
+.hamburger-line {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background-color: var(--color-primary, #ffffff);
+  position: absolute;
+  left: 0;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  border-radius: 2px;
+  margin: 0; /* Override theme's 4px margin */
+}
+
+.hamburger-line:nth-child(1) {
+  top: 0;
+}
+
+.hamburger-line:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hamburger-line:nth-child(3) {
+  bottom: 0;
+}
+
+/* X transformation when active - FIXED CROOKED BUG */
+.mobile-menu-toggle.active .hamburger-line:nth-child(1) {
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.mobile-menu-toggle.active .hamburger-line:nth-child(2) {
+  opacity: 0;
+  transform: translateY(-50%) scaleX(0);
+}
+
+.mobile-menu-toggle.active .hamburger-line:nth-child(3) {
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+/* Menu container - slides from right */
+.main-navigation {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 300px;
+  background: var(--color-background, #141414);
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 1001; /* Above overlay (900) and sponsor (999) */
+  overflow-y: auto;
+  box-shadow: -4px 0 12px rgba(0, 0, 0, 0.3);
+  /* Prevent any blur/backdrop effects on menu itself */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Menu open state */
+.main-navigation.mobile-menu-open {
+  transform: translateX(0);
+}
+
+/* Menu list styling */
+.main-navigation ul {
+  list-style: none;
+  margin: 0;
+  padding: var(--spacing-2xl, 4rem) var(--spacing-lg, 2rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.main-navigation li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.main-navigation li:last-child {
+  border-bottom: none;
+}
+
+.main-navigation a {
+  display: block;
+  color: var(--color-text, #ffffff);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: var(--font-size-large, 1.125rem);
+  padding: var(--spacing-md, 1rem) 0;
+  border-bottom: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.main-navigation a:hover {
+  color: var(--color-accent, #e3554f);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.6em;
+  border-bottom-color: transparent;
+}
+
+.main-navigation .current-menu-item > a {
+  color: var(--color-accent, #e3554f);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.6em;
+}
+
+/* Prevent body scroll when menu open */
+body.mobile-menu-open {
+  overflow: hidden;
+}
+
+/* ===== MENU SPONSOR SLIDE (Desktop Only) ===== */
+
+.menu-sponsor-slide {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  z-index: 999; /* Below menu (1001), above overlay (900) */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-100%);
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  /* Prevent blur on sponsor */
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Show sponsor when menu is open */
+body.mobile-menu-open .menu-sponsor-slide {
+  opacity: 0.9;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+.menu-sponsor-slide:hover {
+  opacity: 1;
+}
+
+.menu-sponsor-link {
+  display: block;
+  text-decoration: none;
+}
+
+.menu-sponsor-logo {
+  max-width: 150px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.menu-sponsor-link:hover .menu-sponsor-logo {
+  transform: scale(1.05);
+}
+
+/* Hide completely on mobile/tablet */
+@media (max-width: 768px) {
+  .menu-sponsor-slide {
+    display: none !important;
+  }
+}
+
+/* Mobile full width */
+@media (max-width: 768px) {
+  .main-navigation {
+    width: 100%;
+  }
+  
+  .main-navigation ul {
+    padding: var(--spacing-xl, 3rem) var(--spacing-lg, 2rem);
+  }
+}
+
+/* Tablet and up - fixed 300px */
+@media (min-width: 769px) {
+  .main-navigation {
+    width: 300px;
+  }
+}
+
+/* Optional: Add slide-in animation for menu items */
+.main-navigation.mobile-menu-open li {
+  animation: slideInRight 0.3s ease forwards;
+  opacity: 0;
+}
+
+.main-navigation.mobile-menu-open li:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.main-navigation.mobile-menu-open li:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.main-navigation.mobile-menu-open li:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.main-navigation.mobile-menu-open li:nth-child(4) {
+  animation-delay: 0.25s;
+}
+
+.main-navigation.mobile-menu-open li:nth-child(5) {
+  animation-delay: 0.3s;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Remove any existing mobile menu styles that conflict */
+@media (max-width: 768px) {
+  .main-navigation {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    left: auto !important;
+    transform: translateX(100%) !important;
+    box-shadow: -4px 0 12px rgba(0, 0, 0, 0.3) !important;
+    z-index: 1001 !important; /* Ensure menu stays on top */
+  }
+  
+  .main-navigation.mobile-menu-open {
+    transform: translateX(0) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+  
+  /* Keep overlay on mobile too */
+  .menu-overlay {
+    z-index: 900 !important;
+  }
+}
+.site-header,
+#masthead {
+  z-index: 1100 !important; /* Above menu (1001), sponsor (999), and overlay (900) */
+}
